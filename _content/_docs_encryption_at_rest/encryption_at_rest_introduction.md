@@ -21,6 +21,9 @@ It is the missing piece needed to regain complete control over your data in Elas
 
 ## Download
 
+<span>Need a version of Search Guard Encryption at Rest that isn't listed below? [Drop us a note](https://search-guard.com/contacts/){:target="_blank"} and we'll get back to you.</span>
+{: .note .js-note}
+
 {% include sg_ear_versions.html versions="search-guard-encryption-at-rest"%}
 
 ## Installation of Encryption at Rest Plugin
