@@ -51,9 +51,11 @@ The basic configuration attributes are:
 
 **throttle_period:** The throttle period. Optional. Specify the time duration using an *amount*, followed by its *unit*. Supported units are m (minutes), h (hours), d (days), w (weeks). For example, `1h` means one hour.
 
-**request.method:** Specifies the HTTP request method. Required. One of `GET`, `POST`, `PUT` or `DELETE`.
+**request.account:** The id of a [webhook account](#webhook-accounts) providing default values for the request. Optional.
 
-**request.url:** The URL of the HTTP endpoint. Required.
+**request.method:** Specifies the HTTP request method. Required, unless `request.account` is specified. One of `GET`, `POST`, `PUT` or `DELETE`.
+
+**request.url:** The URL of the HTTP endpoint. Required, unless `request.account` is specified.
 
 **request.path:** Overrides the path of the specified URL. Can be used to specify dynamic paths using Mustache templates. Optional.
 
@@ -75,6 +77,31 @@ The basic configuration attributes are:
 
 **proxy:** Specifies the proxy through which outgoing requests will be routed. One of: `default`, `none`, an HTTP URL or (starting with Search Guard FLX 1.6.0) the `id` of the [proxy added previously](elasticsearch-alerting-proxies) with the REST API. 
 
+
+## Webhook Accounts
+
+Instead of configuring the endpoint and credentials in each watch, you can define them once as a [webhook account](elasticsearch-alerting-accounts#webhook-accounts) and reference it using `request.account`:
+
+<!-- {% raw %} -->
+```json
+ {
+	"actions": [
+		{
+			"type": "webhook",
+			"name": "my_webhook_action",
+			"request": {
+				"account": "my_webhook_account",
+				"body": "{\"flight_number\": \"{{data.source.FlightNum}}\"}"
+			}
+		}
+	]
+}
+```
+<!-- {% endraw %} -->
+
+The attributes `method`, `url`, `path`, `query_params`, `headers` and `auth` are taken from the account. If the request specifies any of these attributes, the value from the request takes precedence. Headers are merged; for headers defined in both the account and the request, the request value is used. If neither the request nor the account specifies a method, `POST` is used.
+
+The account must exist when the watch is saved. It is resolved again each time the action is executed, so changes to the account take effect without updating the watch. An account cannot be deleted while it is referenced by a watch.
 
 ## Dynamic Endpoints
 

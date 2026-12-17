@@ -127,6 +127,27 @@ A Jira account in Signals looks like this:
 
 The attribute `url` references the base URL of your Jira instance. The attribute `user_name` is the login email address of a user. `auth_token` is an API token obtained from Jira for the user. See the [Jira docs](https://confluence.atlassian.com/cloud/api-tokens-938839638.html) for details on obtaining auth tokens.
 
+### Webhook Accounts
+
+Webhook accounts represent HTTP endpoints together with headers and credentials. They can be referenced by [webhook actions](elasticsearch-alerting-actions-webhook#webhook-accounts), [HTTP inputs](elasticsearch-alerting-inputs-http) and attachment requests of e-mail actions.
+
+A webhook account in Signals looks like this:
+
+```json
+{
+	"method": "POST",
+	"url": "https://my.test.web.hook/endpoint",
+	"headers": {
+		"Content-Type": "application/json"
+	},
+	"auth": {"type":"basic","username":"admin","password":"secret"}
+}
+```
+
+The attribute `url` is required. The attributes `method`, `path`, `query_params`, `headers` and `auth` are optional and have the same meaning as the respective attributes of the `request` section of a [webhook action](elasticsearch-alerting-actions-webhook#basic-functionality). Mustache templates can be used in `path`, `query_params` and `headers`. A request body cannot be defined in a webhook account.
+
+All values of a webhook account act as defaults: a request referencing the account can override any of them by specifying the respective attribute itself. Headers are merged; for headers defined in both the account and the request, the request value is used.
+
 ## REST API
 
 Accounts may be managed using these REST API endpoints:
